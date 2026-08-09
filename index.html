@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WanderBangla — বাংলাদেশ ভ্রমণের বাস্তবিক গাইড। গন্তব্য, খরচ, যাতায়াত, টিপস, ট্রিপ প্ল্যানার ও আরও অনেক কিছু।">
+  <title>WanderBangla 🇧🇩 — বাংলাদেশ ভ্রমণ গাইড</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇧🇩</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #bdMap { height: 420px; border-radius: 16px; z-index: 1; border: 1px solid var(--border); }
+    .leaflet-popup-content button { font-family: inherit; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo"><span>🇧🇩 WanderBangla</span></a>
+      <div class="nav-links">
+        <a href="#home" class="active">হোম</a>
+        <a href="#destinations">গন্তব্য</a>
+        <a href="#map">ম্যাপ</a>
+        <a href="#food">খাবার</a>
+        <a href="#culture">সংস্কৃতি</a>
+        <a href="#planner">ট্রিপ প্ল্যানার</a>
+        <a href="#tips">টিপস</a>
+        <a href="#favorites">ফেভারিট</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearch" placeholder="জায়গা বা খাবার খুঁজুন..." autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <button class="icon-btn" id="searchToggle" title="খুঁজুন">🔍</button>
+        <button class="icon-btn" id="favNavBtn" title="ফেভারিট" style="position:relative">
+          ❤️ <span id="favCount" style="display:none;font-size:0.7rem;background:var(--accent);color:white;border-radius:50%;width:18px;height:18px;align-items:center;justify-content:center;position:absolute;top:-4px;right:-4px;"></span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="থিম">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-shapes"><span></span><span></span><span></span></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ বাস্তবিক ভ্রমণ সহায়ক প্ল্যাটফর্ম</div>
+      <h1>বাংলাদেশ <span>আবিষ্কার</span> করুন 🇧🇩</h1>
+      <p>কোথায় যাবেন, কত খরচ হবে, কীভাবে যাবেন, কী নিয়ে যাবেন — সব এক জায়গায়। ব্যক্তিগত ট্রিপ প্ল্যান বানিয়ে নিন এবং উপকৃত হোন।</p>
+      <div class="hero-btns">
+        <a href="#destinations" class="btn btn-primary">🌍 গন্তব্য দেখুন</a>
+        <a href="#planner" class="btn btn-outline">🧳 ট্রিপ প্ল্যান করুন</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">10+</div><div class="stat-label">গন্তব্য</div></div>
+        <div class="stat"><div class="stat-num">৮+</div><div class="stat-label">খাবার</div></div>
+        <div class="stat"><div class="stat-num">বাস্তব</div><div class="stat-label">খরচ ও টিপস</div></div>
+        <div class="stat"><div class="stat-num">১০০%</div><div class="stat-label">ফ্রি ব্যবহার</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">কেন ব্যবহার করবেন</span>
+        <h2>মানুষের উপকারে লাগে এমন ফিচার</h2>
+        <p>শুধু সুন্দর ছবি নয় — বাস্তব তথ্য, খরচের হিসাব, যাতায়াতের উপায় এবং ব্যবহারযোগ্য ট্রিপ প্ল্যান।</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="icon">💰</div><h3>খরচের হিসাব</h3><p>পরিবহন, থাকা, খাওয়া — আলাদা আলাদা আনুমানিক খরচ দেখুন যাতে বাজেট প্ল্যান করা যায়।</p></div>
+        <div class="why-card"><div class="icon">🚌</div><h3>কীভাবে যাবেন</h3><p>বাস, ট্রেন, বিমান — কোন রুটে কীভাবে যাওয়া যায় তার বাস্তবিক গাইডলাইন।</p></div>
+        <div class="why-card"><div class="icon">🧳</div><h3>স্মার্ট ট্রিপ প্ল্যানার</h3><p>গন্তব্য + দিন + মানুষ + বাজেট দিলে day-by-day প্ল্যান + আনুমানিক খরচ তৈরি হয়।</p></div>
+        <div class="why-card"><div class="icon">💬</div><h3>রিভিউ ও টিপস</h3><p>অন্যদের অভিজ্ঞতা পড়ুন এবং নিজের রিভিউ দিন। প্যাকিং লিস্ট ও নিরাপত্তা টিপস সহ।</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="featured" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">এক্সপ্লোর</span>
+        <h2>🏝️ বাংলাদেশের গন্তব্যসমূহ</h2>
+        <p>ক্লিক করে বিস্তারিত দেখুন — খরচ, যাতায়াত, টিপস, নিরাপত্তা সব পাবেন।</p>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="cards-grid" id="destinationsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="map">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">ইন্টারঅ্যাক্টিভ ম্যাপ</span>
+        <h2>🗺️ মানচিত্রে গন্তব্যগুলো</h2>
+        <p>মার্কারে ক্লিক করে সরাসরি বিস্তারিত দেখুন।</p>
+      </div>
+      <div id="bdMap"></div>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section id="food">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">স্বাদের বাংলাদেশ</span>
+        <h2>🍛 বাংলাদেশি খাবার</h2>
+        <p>কোথায় কী খেলে ভালো হয় এবং আনুমানিক দামসহ।</p>
+      </div>
+      <div class="cards-grid" id="foodsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section id="culture" style="background: linear-gradient(180deg, var(--bg) 0%, rgba(13,148,136,0.04) 100%);">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">ঐতিহ্য</span>
+        <h2>🎭 সংস্কৃতি ও ঐতিহ্য</h2>
+        <p>যে জিনিসগুলো বাংলাদেশকে অনন্য করে তোলে।</p>
+      </div>
+      <div class="culture-grid" id="culturesGrid"></div>
+    </div>
+  </section>
+
+  <!-- TRIP PLANNER -->
+  <section class="planner-section" id="planner">
+    <div class="container">
+      <div class="planner-box">
+        <h2>🧳 স্মার্ট ট্রিপ প্ল্যানার</h2>
+        <p>গন্তব্য, দিন, মানুষের সংখ্যা ও বাজেট দিন — ব্যক্তিগত itinerary + আনুমানিক খরচ পেয়ে যান।</p>
+        <div class="planner-form">
+          <div class="form-group">
+            <label>কোথায় যেতে চান?</label>
+            <select id="tripDestination"><option value="">গন্তব্য বেছে নিন</option></select>
+          </div>
+          <div class="form-group">
+            <label>কতদিন?</label>
+            <select id="tripDays">
+              <option value="1">১ দিন</option>
+              <option value="2" selected>২ দিন</option>
+              <option value="3">৩ দিন</option>
+              <option value="4">৪ দিন</option>
+              <option value="5">৫ দিন</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>কতজন?</label>
+            <select id="tripPeople">
+              <option value="1">১ জন</option>
+              <option value="2" selected>২ জন</option>
+              <option value="3">৩ জন</option>
+              <option value="4">৪ জন</option>
+              <option value="5">৫+ জন</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>বাজেট পছন্দ</label>
+            <select id="tripBudget">
+              <option value="low">সাশ্রয়ী</option>
+              <option value="medium" selected>মাঝারি</option>
+              <option value="high">প্রিমিয়াম</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary generate-btn" id="generateTrip">✨ আমার ট্রিপ তৈরি করুন</button>
+        </div>
+        <div class="trip-result" id="tripResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">প্র্যাকটিক্যাল গাইড</span>
+        <h2>💡 ভ্রমণ টিপস</h2>
+        <p>যা জানলে আপনার ভ্রমণ আরও সহজ ও নিরাপদ হবে।</p>
+      </div>
+      <div class="why-grid" id="tipsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section id="favorites">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">আপনার সংগ্রহ</span>
+        <h2>❤️ আমার ফেভারিট</h2>
+        <p>সেভ করা জায়গাগুলো এখানে থাকবে (localStorage)।</p>
+      </div>
+      <div class="cards-grid" id="favoritesGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <div class="logo"><span>🇧🇩 WanderBangla</span></div>
+        <p>বাংলাদেশ ভ্রমণের বাস্তবিক সহায়ক প্ল্যাটফর্ম। খরচ, যাতায়াত, টিপস ও ব্যক্তিগত ট্রিপ প্ল্যান — সব ফ্রি।</p>
+      </div>
+      <div class="footer-links">
+        <h4>এক্সপ্লোর</h4>
+        <a href="#destinations">গন্তব্য</a>
+        <a href="#food">খাবার</a>
+        <a href="#culture">সংস্কৃতি</a>
+        <a href="#planner">ট্রিপ প্ল্যানার</a>
+      </div>
+      <div class="footer-links">
+        <h4>সহায়তা</h4>
+        <a href="#tips">ভ্রমণ টিপস</a>
+        <a href="#map">ম্যাপ</a>
+        <a href="#favorites">ফেভারিট</a>
+      </div>
+      <div class="footer-links">
+        <h4>প্রজেক্ট</h4>
+        <a href="#">GitHub</a>
+        <a href="#">টিম</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ২০২৬ WanderBangla • মানুষের উপকারে তৈরি • সম্পূর্ণ ইন্টারঅ্যাক্টিভ</p>
+      <p style="margin-top:0.4rem;font-size:0.8rem;opacity:0.7">HTML • CSS • JavaScript • LocalStorage • Leaflet Map • Responsive</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay"><div class="modal" id="destModal"></div></div>
+  <div class="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
